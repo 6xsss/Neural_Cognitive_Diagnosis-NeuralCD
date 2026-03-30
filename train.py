@@ -3,6 +3,7 @@ import torch.nn as nn
 import torch.optim as optim
 import numpy as np
 import json
+import os
 import sys
 from sklearn.metrics import roc_auc_score
 from data_loader import TrainDataLoader, ValTestDataLoader
@@ -118,4 +119,6 @@ if __name__ == '__main__':
         i_f.readline()
         student_n, exer_n, knowledge_n = list(map(eval, i_f.readline().split(',')))
 
+    os.makedirs('model', exist_ok=True)
+    os.makedirs('result', exist_ok=True)
     train()

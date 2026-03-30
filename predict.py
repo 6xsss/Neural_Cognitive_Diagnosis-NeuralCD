@@ -1,6 +1,7 @@
 import torch
 import numpy as np
 import json
+import os
 import sys
 from sklearn.metrics import roc_auc_score
 from data_loader import ValTestDataLoader
@@ -85,7 +86,7 @@ def get_exer_params():
     for exer_id in range(exer_n):
         # get knowledge difficulty and exercise discrimination of exercise with exer_id (index)
         k_difficulty, e_discrimination = net.get_exer_params(torch.LongTensor([exer_id]))
-        exer_params_dict[exer_id + 1] = (k_difficulty.tolist()[0], e_difficulty.tolist()[0])
+        exer_params_dict[exer_id + 1] = (k_difficulty.tolist()[0], e_discrimination.tolist()[0])
     with open('result/exer_params.txt', 'w', encoding='utf8') as o_f:
         o_f.write(str(exer_params_dict))
 
@@ -100,4 +101,5 @@ if __name__ == '__main__':
         i_f.readline()
         student_n, exer_n, knowledge_n = list(map(eval, i_f.readline().split(',')))
 
+    os.makedirs('result', exist_ok=True)
     test(int(sys.argv[1]))
